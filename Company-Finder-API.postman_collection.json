@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "Company Finder API",
+    "description": "AI-powered company finder based on resume analysis",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        },
+        "description": "Check if the server is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Find Companies (Default Resume)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/agent/find-companies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "agent", "find-companies"]
+        },
+        "description": "Find companies using the default resume (mimoh_shukla.pdf)"
+      },
+      "response": []
+    },
+    {
+      "name": "Find Companies (Custom Resume Path)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resumePath\": \"/absolute/path/to/your/resume.pdf\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/agent/find-companies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "agent", "find-companies"]
+        },
+        "description": "Find companies using a custom resume path"
+      },
+      "response": []
+    }
+  ]
+}
