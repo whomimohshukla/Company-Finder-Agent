@@ -2,4 +2,7 @@
 node_modules/
 *.log
 .DS_Store
+
+# Ignore all PDFs except the resume
 *.pdf
+!mimoh_shukla.pdf
